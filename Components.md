@@ -30,7 +30,8 @@ Each component should have the following
 * _ComponentImpl:_ All component impls should implement the ComponentInterface. For example refer [mysqlDriver](../blob/master/src/components/sqldb/mysql_db_impl.go) for MySQL implementation.
 
 * _ComponentManager:_ It’s like a store where you can register any structure implementing ComponentInterface through Set() function. Set() takes (string,ComponentConfig,interface{}) as input, where object passed in interface must implement ComponentInterface. It initializes the object and stores in a component package level map using given key. Note, there is a mutex lock during the duration of function which prevents concurrent modification of map.
-Similarly, for using the registered object use the Get() function which takes (key string) as input and returns the ComponentInterface.
+
+  Similarly, for using the registered object use the Get() function which takes (key string) as input and returns the ComponentInterface.
 Refer [sqldb_manager](../blob/master/src/components/sqldb/sqldb_manager.go) for SQL DB example
 
 The below diagram summarizes the components architecture explained above
