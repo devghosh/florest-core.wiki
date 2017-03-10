@@ -2,9 +2,6 @@ Any external service that has to be accessed from florest is considered as a com
 ```json
 	queryEnhancer := new(QueryEnhancer)
 	myWorkflow.AddExecutionNode(queryEnhancer)
-        
-	facetParser := new(FacetParser)
-	myWorkflow.AddExecutionNode(facetParser)
        
 	urlResolver := new(UrlResolver)
 	myWorkflow.AddExecutionNode(urlResolver)
@@ -27,8 +24,7 @@ Any external service that has to be accessed from florest is considered as a com
     resultChecker := new(ResultChecker)
     myWorkflow.AddExecutionNode(resultChecker,identifierExecutor,splitSearcher)
 
-    myWorkflow.AddConnection(queryEnhancer,facetParser)
-    myWorkflow.AddConnection(facetParser,urlResolver)
+    myWorkflow.AddConnection(queryEnhancer,urlResolver)
     myWorkflow.AddConnection(urlResolver,queryExecutor)
     myWorkflow.AddConnection(queryExecutor,resultChecker)
     myWorkflow.AddConnection(splitSearcher,splitQResolver)
