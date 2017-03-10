@@ -1,5 +1,13 @@
 Any external service that has to be accessed from florest is considered as a component. 
- 
+```json
+//Create and add execution node UriInterpreter
+	uriInterpreter := new(URIInterpreter)
+	uriInterpreter.SetID("1")
+	uerr := serviceWorkflow.AddExecutionNode(uriInterpreter)
+	if uerr != nil {
+		logger.Error(fmt.Sprintln(uerr))
+	}
+``` 
 Currently florest provides MongoDB, SQL and Cache components with one default implementation in each of them. Please check the below examples for its usage:-
 
 1. [hellomongo](../blob/master/src/examples/hellomongo) -  A simple app which connects to mongo and performs `Insert`, `Update`, `Find`, `FindAll` & `Remove`. Refer [mongoNode](../blob/master/src/examples/hellomongo/hello_mongo.go) for the code.
