@@ -23,12 +23,12 @@ Any external service that has to be accessed from florest is considered as a com
 	identifierExecutor := new(IdentifierExecutor)
 	myWorkflow.AddExecutionNode(identifierExecutor) // execution node
 
-    resultChecker := new(ResultChecker)
-    myWorkflow.AddDecisionNode(resultChecker,identifierExecutor,splitSearcher) // decision node
+    resultChecker := new(ResultChecker) // decision node
+    myWorkflow.AddDecisionNode(resultChecker,identifierExecutor,splitSearcher) 
 
     myWorkflow.AddConnection(queryEnhancer,urlResolver) 
     myWorkflow.AddConnection(urlResolver,queryExecutor)
-    myWorkflow.AddConnection(queryExecutor,resultChecker) // joining with decision node
+    myWorkflow.AddConnection(queryExecutor,resultChecker) 
     myWorkflow.AddConnection(splitSearcher,splitQResolver)
     myWorkflow.AddConnection(splitQResolver,splitQExecutor)
     myWorkflow.AddConnection(splitQExecutor,identifierExecutor)
