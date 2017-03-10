@@ -1,12 +1,36 @@
 Any external service that has to be accessed from florest is considered as a component. 
 ```json
-//Create and add execution node UriInterpreter
-	uriInterpreter := new(URIInterpreter)
-	uriInterpreter.SetID("1")
-	uerr := serviceWorkflow.AddExecutionNode(uriInterpreter)
-	if uerr != nil {
-		logger.Error(fmt.Sprintln(uerr))
-	}
+        //Create and add execution node query enhancer
+	queryEnhancer := new(QueryEnhancer)
+	myWorkflow.AddExecutionNode(queryEnhancer)
+
+        //Create and add execution node query enhancer
+	facetParser := new(FacetParser)
+	myWorkflow.AddExecutionNode(facetParser)
+
+        //Create and add execution node query enhancer
+	urlResolver := new(UrlResolver)
+	myWorkflow.AddExecutionNode(urlResolver)
+        
+        //Create and add execution node query enhancer
+	queryExecutor := new(QueryExecutor)
+	myWorkflow.AddExecutionNode(queryExecutor)
+
+        //Create and add execution node query enhancer
+	splitSearcher := new(SplitSearcher)
+	myWorkflow.AddExecutionNode(splitSearcher)
+
+        //Create and add execution node query enhancer
+	splitQResolver := new(SplitQResolver)
+	myWorkflow.AddExecutionNode(splitQResolver)
+
+        //Create and add execution node query enhancer
+	splitQExecutor := new(SplitQExecutor)
+	myWorkflow.AddExecutionNode(splitQsplitQExecutorResolver)
+        ...
+        ...
+        
+
 ``` 
 Currently florest provides MongoDB, SQL and Cache components with one default implementation in each of them. Please check the below examples for its usage:-
 
