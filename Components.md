@@ -1,38 +1,38 @@
 Any external service that has to be accessed from florest is considered as a component. 
 ```json
-    myWorkflow = new(WorkFlowDefinition)
+    myWorkflow = new(WorkFlowDefinition) // create new workflow
 
 	queryEnhancer := new(QueryEnhancer)
 	myWorkflow.AddExecutionNode(queryEnhancer) // execution node
        
 	urlResolver := new(UrlResolver)
-	myWorkflow.AddExecutionNode(urlResolver)
+	myWorkflow.AddExecutionNode(urlResolver) // execution node
         
 	queryExecutor := new(QueryExecutor)
-	myWorkflow.AddExecutionNode(queryExecutor)
+	myWorkflow.AddExecutionNode(queryExecutor) // execution node
         
 	splitSearcher := new(SplitSearcher)
-	myWorkflow.AddExecutionNode(splitSearcher)
+	myWorkflow.AddExecutionNode(splitSearcher) // execution node
         
 	splitQResolver := new(SplitQResolver)
-	myWorkflow.AddExecutionNode(splitQResolver)
+	myWorkflow.AddExecutionNode(splitQResolver) // execution node
         
 	splitQExecutor := new(SplitQExecutor)
-	myWorkflow.AddExecutionNode(splitQsplitQExecutorResolver)
+	myWorkflow.AddExecutionNode(splitQsplitQExecutorResolver) // execution node
         
 	identifierExecutor := new(IdentifierExecutor)
-	myWorkflow.AddExecutionNode(identifierExecutor)
+	myWorkflow.AddExecutionNode(identifierExecutor) // execution node
 
     resultChecker := new(ResultChecker)
-    myWorkflow.AddDecisionNode(resultChecker,identifierExecutor,splitSearcher)
+    myWorkflow.AddDecisionNode(resultChecker,identifierExecutor,splitSearcher) // decision node
 
-    myWorkflow.AddConnection(queryEnhancer,urlResolver)
+    myWorkflow.AddConnection(queryEnhancer,urlResolver) 
     myWorkflow.AddConnection(urlResolver,queryExecutor)
-    myWorkflow.AddConnection(queryExecutor,resultChecker)
+    myWorkflow.AddConnection(queryExecutor,resultChecker) // joining with decision node
     myWorkflow.AddConnection(splitSearcher,splitQResolver)
     myWorkflow.AddConnection(splitQResolver,splitQExecutor)
     myWorkflow.AddConnection(splitQExecutor,identifierExecutor)
-    myWorkflow.SetStartNode(queryEnhancer)
+    myWorkflow.SetStartNode(queryEnhancer) // starting node
         ...
         ...
         
