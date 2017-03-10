@@ -1,3 +1,36 @@
+```json
+// define two apis with different buckets
+ap1:{
+  Resource: "helloworld",
+  Version:  "V1",
+  Action:   "GET",
+  BucketID: "hello1",
+  Path:     "",
+}
+
+api2:{
+  Resource: "helloworld",
+  Version:  "V1",
+  Action:   "GET",
+  BucketID: "hello2",
+  Path:     "",
+}
+
+service.RegisterResourceMapping("helloworld","hello")// register
+
+Now a/b test can be run as:
+curl -X GET -H 'bucket:{"hello":"hello1"}' "http://localhost:8080/florest/v1/helloworld"
+curl -X GET -H 'bucket:{"hello":"hello2"}' "http://localhost:8080/florest/v1/helloworld"
+
+
+```
+
+
+
+
+
+
+
 Any external service that has to be accessed from florest is considered as a component. 
 ```json
     myWorkflow = new(WorkFlowDefinition) // create new workflow
