@@ -1,6 +1,6 @@
 Any external service that has to be accessed from florest is considered as a component. 
 ```json
-        myWorkflow = new(WorkFlowDefinition)
+    myWorkflow = new(WorkFlowDefinition)
 
 	queryEnhancer := new(QueryEnhancer)
 	myWorkflow.AddExecutionNode(queryEnhancer)
